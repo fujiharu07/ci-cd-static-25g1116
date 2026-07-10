@@ -133,12 +133,13 @@ h2 {
 
 .pipeline {
   display: grid;
-  grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   padding: 18px;
 }
 
 .node {
+  position: relative;
   min-height: 116px;
   display: grid;
   align-content: center;
@@ -147,6 +148,18 @@ h2 {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--panel);
+}
+
+.node:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  z-index: 2;
+  color: var(--azure);
+  font-size: 1.45rem;
+  font-weight: 800;
+  transform: translateY(-50%);
 }
 
 .node span {
@@ -176,25 +189,6 @@ h2 {
 
 .node.done span {
   background: var(--green);
-}
-
-.arrow {
-  align-self: center;
-  height: 2px;
-  background: var(--azure);
-  position: relative;
-}
-
-.arrow::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  border-right: 2px solid var(--azure);
-  border-top: 2px solid var(--azure);
-  transform: translateY(-50%) rotate(45deg);
 }
 
 .grid {
@@ -242,17 +236,12 @@ code {
     grid-template-columns: 1fr;
   }
 
-  .arrow {
-    width: 2px;
-    height: 26px;
-    justify-self: center;
-  }
-
-  .arrow::after {
+  .node:not(:last-child)::after {
+    content: "↓";
+    top: auto;
     right: auto;
     left: 50%;
-    top: auto;
-    bottom: 0;
-    transform: translateX(-50%) rotate(135deg);
+    bottom: -24px;
+    transform: translateX(-50%);
   }
 }
