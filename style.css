@@ -133,7 +133,7 @@ h2 {
 
 .pipeline {
   display: grid;
-  grid-template-columns: 1fr 28px 1fr;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
   gap: 12px;
   padding: 18px;
 }
