@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>25G1116 CI/CD Static Web Service</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Azure Static Web Apps</p>
+        <h1>CI/CD Demo - 25G1116</h1>
+      </div>
+      <span class="status" id="deployStatus">Published</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="summary-title">
+        <div class="summary">
+          <p class="eyebrow">Current URL</p>
+          <h2 id="summary-title">GitHub Actions から自動デプロイする静的Webサービス</h2>
+          <p>
+            このページはHTML/CSS/JavaScriptだけで構成し、mainブランチへのpushをきっかけに
+            Azure Static Web Appsへ反映する。
+          </p>
+          <div class="url-box">
+            <span>現在のURL</span>
+            <strong id="currentUrl">loading...</strong>
+          </div>
+        </div>
+
+        <div class="pipeline" aria-label="CI/CD pipeline">
+          <div class="node">
+            <span>1</span>
+            <strong>Change</strong>
+            <small>index.html / style.css</small>
+          </div>
+          <div class="arrow"></div>
+          <div class="node">
+            <span>2</span>
+            <strong>Push</strong>
+            <small>GitHub main branch</small>
+          </div>
+          <div class="arrow"></div>
+          <div class="node active">
+            <span>3</span>
+            <strong>Deploy</strong>
+            <small>GitHub Actions</small>
+          </div>
+          <div class="arrow"></div>
+          <div class="node done">
+            <span>4</span>
+            <strong>Publish</strong>
+            <small>Azure Static Web Apps</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="report evidence">
+        <article>
+          <h3>デプロイ画面</h3>
+          <p>GitHub Actionsのワークフローが実行され、Azure Static Web Appsへアップロードする。</p>
+          <code>Azure/static-web-apps-deploy@v1</code>
+        </article>
+        <article>
+          <h3>変更画面</h3>
+          <p>本文とスタイルを変更してpushすると、この公開ページの表示も更新される。</p>
+          <code id="lastUpdated">updated: loading...</code>
+        </article>
+        <article>
+          <h3>提出用メモ</h3>
+          <p>レポートには公開URL、GitHub Actions成功画面、変更後ページの画面を掲載する。</p>
+          <code>25G1116.pdf</code>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
